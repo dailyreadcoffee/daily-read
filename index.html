@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily read</title>
+<meta name="claude:search" content="A calm daily mental-health reading page. Each day shows a new short reading of two paragraphs with a small practice to try, under a soft dawn illustration. Visitors can read today's piece and browse earlier days. A bar pinned to the top offers quick coffee-sized donations as a personal gift. Similar to a daily devotional, a tear-off desk calendar or a wellness newsletter.">
+<style>
+/* VOICE: tender, quiet, unhurried. IDEA: a page from a tear-off morning calendar.
+   PICTURE: dawn over layered hills, the sun just clearing the ridge.
+   COLOUR and TYPE: mist #eef3f1, sea #2f7d74, sun #f4a259; night: deep #121a1c. Literata reading + Inter labels.
+   LAYOUT: one narrow reading column: dawn picture, date, title, two paragraphs, practice, earlier days. */
+:root{color-scheme:light dark;--bg:light-dark(#eef3f1,#121a1c);--ink:light-dark(#1d2b2a,#e7efec);--soft:light-dark(#587370,#9db5b0);--sea:light-dark(#2f7d74,#7cc7bb);--sun:#f4a259;--card:light-dark(#ffffff,#1a2426);--line:light-dark(#d9e5e1,#2a3a3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;600&display=swap">
+</head>
+<body>
+<style>
+.hero{display:block;width:100%;height:clamp(150px,26vw,250px)}
+.sunrise{animation:rise 3s ease-out both}
+@keyframes rise{from{transform:translateY(26px)}to{transform:none}}
+main{max-width:640px;margin:-30px auto 0;padding:0 20px 40px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,40px);box-shadow:0 14px 40px -28px rgba(20,60,55,.5)}
+.date{font-size:14px;color:var(--soft);margin:0 0 6px}
+h1{font:600 clamp(30px,5.5vw,44px)/1.08 Literata,Georgia,serif;text-wrap:balance;margin:0 0 18px}
+.body p{font:18px/1.7 Literata,Georgia,serif;margin:0 0 16px}
+.practice{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px 16px;border-radius:14px;background:light-dark(#e3f0ec,#1f3230)}
+.practice b{color:var(--sea);white-space:nowrap}
+.load{color:var(--soft)}
+</style>
+<style>
+.give{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.give .in{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.give .t{display:flex;align-items:center;gap:8px;font-weight:600;margin-right:auto}
+.give .t svg{width:22px;height:22px;flex:none}
+.give .btns{display:flex;gap:8px}
+.give a.b{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;text-decoration:none;font-weight:600;white-space:nowrap;border:1.5px solid var(--line);color:var(--ink)}
+.give a.b.main{background:#e0475b;border-color:#e0475b;color:#fff}
+.give a.b:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.give .n{flex-basis:100%;font-size:13px;color:var(--soft);margin:0}
+@media(max-width:600px){.give .t{flex-basis:100%;font-size:15px}.give .btns{flex:1}.give a.b{flex:1;justify-content:center;padding:0 10px}}
+</style>
+<!-- DONATE LINKS: replace the three hrefs below with your Stripe Payment Links -->
+<div class="give" role="region" aria-label="Donate">
+  <div class="in">
+    <span class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C6 16.6 2.5 13.2 2.5 9.3 2.5 6.6 4.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 2.6 0 4.7 2.1 4.7 4.8 0 3.9-3.5 7.3-9.5 11.7z" fill="#e0475b"/></svg>Donate your next cup of coffee</span>
+    <span class="btns">
+      <a class="b main" href="https://buy.stripe.com/YOUR_299_LINK" rel="noopener">$2.99</a>
+      <a class="b" href="https://buy.stripe.com/YOUR_5_LINK" rel="noopener">$5</a>
+      <a class="b" href="https://buy.stripe.com/YOUR_CUSTOM_LINK" rel="noopener">Other amount</a>
+    </span>
+    <p class="n">If today's reading helped, pass along a coffee. A personal support gift, not a charitable donation, and not tax-deductible.</p>
+  </div>
+</div>
+<svg class="hero" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="light-dark(#cfe3df,#1b2a3a)"/><stop offset="1" stop-color="light-dark(#fde3c8,#3a3340)"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#f4a259" stop-opacity=".55"/><stop offset="1" stop-color="#f4a259" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="250" fill="url(#sky)"/>
+  <g class="sunrise"><circle cx="760" cy="170" r="150" fill="url(#glow)"/><circle cx="760" cy="170" r="46" fill="#f4a259"/></g>
+  <path d="M0 175 C180 130 330 150 480 165 S800 120 1000 150 1200 140 1200 140V250H0Z" fill="light-dark(#9ccbc1,#2d4a4c)"/>
+  <path d="M0 205 C200 175 380 195 560 200 S900 170 1200 195V250H0Z" fill="light-dark(#5fa69a,#22393b)"/>
+  <path d="M0 232 C260 212 520 228 760 226 S1050 214 1200 226V250H0Z" fill="var(--bg)"/>
+</svg>
+<main>
+  <article class="card" id="today" aria-live="polite"><p class="load">Loading today's reading…</p></article>
+</main>
+
+<style>
+.past{max-width:640px;margin:0 auto;padding:0 20px 40px}
+.past h2{font:600 20px/1.2 Literata,Georgia,serif;margin:0 0 10px}
+.past ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.past button{width:100%;min-height:48px;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:16px Inter,sans-serif;text-align:left;cursor:pointer}
+.past button span:last-child{color:var(--soft);font-size:14px;white-space:nowrap}
+.past button[aria-current=true]{color:var(--sea);font-weight:600}
+.past button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.foot{max-width:640px;margin:0 auto;padding:0 20px 48px;font-size:14px;color:var(--soft)}
+.foot a{color:var(--sea)}
+</style>
+<section class="past" id="pastWrap" hidden>
+  <h2>Earlier readings</h2>
+  <ul id="past"></ul>
+</section>
+<footer class="foot">
+  <p>These readings are for everyday reflection, not therapy or medical advice. If you're struggling or in crisis in the US, call or text <b>988</b> (Suicide &amp; Crisis Lifeline), any time. Outside the US, <a href="https://findahelpline.com" rel="noopener">findahelpline.com</a> lists local lines. In an emergency, call your local emergency number.</p>
+  <p>Questions? Email <a href="mailto:dailyreadcoffee@gmail.com">dailyreadcoffee@gmail.com</a> (dailyreadcoffee@gmail.com). Gifts are optional and non-refundable; if you were charged by mistake, email us and we'll sort it out.</p>
+</footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const now = new Date();
+const todayStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const nice = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"}); };
+const short = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString(undefined,{month:"short",day:"numeric"}); };
+const card = document.getElementById("today"), list = document.getElementById("past"), wrap = document.getElementById("pastWrap");
+let items = [], cur = null;
+function show(r){
+  cur = r.date;
+  card.innerHTML = `<p class="date">${esc(r.date === todayStr ? "Today · " : "")}${esc(nice(r.date))}</p>
+    <h1>${esc(r.title)}</h1>
+    <div class="body">${(r.body||[]).map(p => `<p>${esc(p)}</p>`).join("")}</div>
+    ${r.practice ? `<div class="practice"><b>Try this</b><span>${esc(r.practice)}</span></div>` : ""}`;
+  for (const b of list.querySelectorAll("button")) b.setAttribute("aria-current", b.dataset.d === cur);
+}
+fetch("readings.json").then(r => r.json()).then(d => {
+  items = (d.readings||[]).filter(r => r.date <= todayStr).sort((a,b) => a.date < b.date ? 1 : -1);
+  if (!items.length){ card.innerHTML = `<p class="load">The first reading arrives soon.</p>`; return; }
+  list.innerHTML = items.map(r => `<li><button type="button" data-d="${esc(r.date)}"><span>${esc(r.title)}</span><span>${esc(short(r.date))}</span></button></li>`).join("");
+  wrap.hidden = items.length < 2;
+  show(items[0]);
+}).catch(() => { card.innerHTML = `<p class="load">Couldn't load the reading. Please refresh.</p>`; });
+list.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const r = items.find(x => x.date === b.dataset.d); if (r){ show(r); card.scrollIntoView({behavior:"smooth",block:"start"}); } });
+}
+</script>
+</body>
+</html>
