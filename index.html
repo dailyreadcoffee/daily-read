@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily read</title>
+<title>Daily Read · a two-minute reflection every morning</title>
 <meta name="claude:search" content="A calm daily mental-health reading page. Each day shows a new short reading of two paragraphs with a small practice to try, under a soft dawn illustration. Visitors can read today's piece and browse earlier days. A bar pinned to the top offers quick coffee-sized donations as a personal gift. Similar to a daily devotional, a tear-off desk calendar or a wellness newsletter.">
 <meta name="description" content="A free two-minute reflection every morning: gentle words for ordinary hard days, plus a short story every evening.">
 <meta property="og:type" content="website">
@@ -39,6 +39,14 @@ h1{font:600 clamp(30px,5.5vw,44px)/1.08 Literata,Georgia,serif;text-wrap:balance
 .practice{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px 16px;border-radius:14px;background:light-dark(#e3f0ec,#1f3230)}
 .practice b{color:var(--sea);white-space:nowrap}
 .load{color:var(--soft)}
+.story{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.story h2{font:600 24px/1.2 Literata,Georgia,serif;margin:4px 0 12px}
+.story .k{font-size:14px;color:var(--soft);margin:0}
+.story p.t{font:17px/1.7 Literata,Georgia,serif;margin:0 0 14px}
+.story video{display:block;width:min(100%,320px);aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);margin:6px 0 4px;background:#0c1416}
+.tip{margin-top:26px;padding:16px;border-radius:14px;border:1.5px dashed var(--line);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tip span{flex:1 1 220px;font-size:15px;color:var(--soft)}
+.tip a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:12px;background:#e0475b;color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
 </style>
 <style>
 .give{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -127,7 +135,11 @@ function show(r){
   card.innerHTML = `<p class="date">${esc(r.date === todayStr ? "Today · " : "")}${esc(nice(r.date))}</p>
     <h1>${esc(r.title)}</h1>
     <div class="body">${(r.body||[]).map(p => `<p>${esc(p)}</p>`).join("")}</div>
-    ${r.practice ? `<div class="practice"><b>Try this</b><span>${esc(r.practice)}</span></div>` : ""}`;
+    ${r.practice ? `<div class="practice"><b>Try this</b><span>${esc(r.practice)}</span></div>` : ""}
+    <div class="tip"><span>Did this help? Pass along a coffee. A personal support gift, not a charitable donation.</span><a href="https://buy.stripe.com/5kQcN71MWeH9cAo5L59ws00" rel="noopener">Give $2.99</a></div>
+    ${r.story && r.story.lines ? `<section class="story"><p class="k">Tonight's short story</p><h2>${esc(r.story.title || "")}</h2>
+      <video controls playsinline preload="none" src="posts/${esc(r.date)}-story.mp4" onerror="this.remove()"></video>
+      <p class="t">${esc(r.story.lines.join(" "))}</p></section>` : ""}`;
   for (const b of list.querySelectorAll("button")) b.setAttribute("aria-current", b.dataset.d === cur);
 }
 fetch("readings.json").then(r => r.json()).then(d => {
