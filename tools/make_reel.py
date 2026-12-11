@@ -4,13 +4,14 @@
 Usage: python3 tools/make_reel.py [YYYY-MM-DD]   (default: newest reading)
 
 Writes posts/YYYY-MM-DD.mp4 and adds "reel" to posts/latest.json when that
-file is for the same date. Needs ffmpeg on PATH. No audio: add music in Instagram.
+file is for the same date. Needs ffmpeg on PATH. Includes original calm music from make_music.py.
 """
 import json, math, os, subprocess, sys
 from datetime import date
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from make_music import make_music  # noqa: E402
 from make_post import font, wrap, excerpt, ROOT, INK, SOFT, SUN, SEA  # noqa: E402
 
 W, H, FPS, SECS = 1080, 1920, 24, 15
@@ -100,9 +101,11 @@ def render(entry, out):
             subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "imageio-ffmpeg"], check=True)
             import imageio_ffmpeg
         ff = imageio_ffmpeg.get_ffmpeg_exe()
+    wav = out[:-4] + ".wav"
+    make_music(SECS, entry["date"], wav)
     cmd = [ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-           "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]
+           "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(FPS * SECS):
         t = i / FPS
@@ -119,6 +122,7 @@ def render(entry, out):
         p.stdin.write(f.convert("RGB").tobytes())
     p.stdin.close()
     if p.wait() != 0: raise SystemExit("ffmpeg failed")
+    os.remove(wav)
 
 def main():
     data = sorted(json.load(open(os.path.join(ROOT, "readings.json")))["readings"], key=lambda r: r["date"], reverse=True)

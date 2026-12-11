@@ -1,3 +1,28 @@
-{"readings": [
-  {"date": "2026-12-10", "title": "Enough, for today", "body": ["Most days end with a list of things still undone, and it's easy to read that list as a verdict on you. It isn't. A to-do list is built to never be empty; that's its job. Finishing everything was never the measure of a good day, even if some part of you keeps grading it that way.", "Tonight, try a different list: three things you did handle, however small. Answered a message. Ate something. Got through a hard conversation, or simply got through. Writing them down doesn't pretend the rest is gone. It just gives the part of the day that went right the same weight as the part that didn't."], "practice": "Before bed, name three things you handled today."}
-]}
+{
+ "readings": [
+  {
+   "date": "2026-12-10",
+   "title": "Enough, for today",
+   "body": [
+    "Most days end with a list of things still undone, and it's easy to read that list as a verdict on you. It isn't. A to-do list is built to never be empty; that's its job. Finishing everything was never the measure of a good day, even if some part of you keeps grading it that way.",
+    "Tonight, try a different list: three things you did handle, however small. Answered a message. Ate something. Got through a hard conversation, or simply got through. Writing them down doesn't pretend the rest is gone. It just gives the part of the day that went right the same weight as the part that didn't."
+   ],
+   "practice": "Before bed, name three things you handled today.",
+   "story": {
+    "title": "The other list",
+    "lines": [
+     "At eleven at night, Maya stood in the kitchen, reading the list on the fridge.",
+     "Twelve things. Three crossed out.",
+     "She felt the familiar weight settle in her chest. Another day, not enough.",
+     "Then she picked up the pen, and instead of adding a thirteenth task, she turned the paper over.",
+     "On the back, she wrote what she had actually done.",
+     "Called her sister back. Fixed the leaking tap. Walked, even though it rained.",
+     "Ate a real lunch, sitting down.",
+     "The new list was short, and none of it was impressive.",
+     "But reading it, her shoulders dropped an inch.",
+     "She left both sides on the fridge, and turned off the light."
+    ]
+   }
+  }
+ ]
+}
