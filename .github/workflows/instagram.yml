@@ -1,9 +1,11 @@
 name: Post to Instagram
 
 on:
-  schedule:
-    - cron: "7 15 * * *"   # ~7:07 AM Pacific (PST) – Reel
-    - cron: "7 2 * * *"    # ~6:07 PM Pacific (PST) – short story
+  # Schedule is off until Meta API access is approved (needs IG_TOKEN / IG_STATE_KEY secrets).
+  # Re-enable by restoring:
+  # schedule:
+  #   - cron: "7 15 * * *"   # ~7:07 AM Pacific – Reel
+  #   - cron: "7 2 * * *"    # ~6:07 PM Pacific – short story
   workflow_dispatch:
     inputs:
       kind:
