@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make a 15-second vertical Reel (1080x1920, MP4) for a day's reading.
+"""Make a 17-second vertical Reel (reading, then a follow / link-in-bio end card) (1080x1920, MP4) for a day's reading.
 
 Usage: python3 tools/make_reel.py [YYYY-MM-DD]   (default: newest reading)
 
@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_music import make_music  # noqa: E402
 from make_post import font, wrap, excerpt, ROOT, INK, SOFT, SUN, SEA  # noqa: E402
 
-W, H, FPS, SECS = 1080, 1920, 24, 15
+W, H, FPS, SECS = 1080, 1920, 24, 17
 X, TW = 96, W - 96 - 170  # keep clear of Instagram's right-side buttons
 
 def ease(t):  # 0..1 smooth
@@ -84,9 +84,13 @@ def build(entry):
         yy = yp + 74
         for l in plines: d.text((X + 32, yy), l, font=pf, fill=INK); yy += 50
     practice = text_layer(draw_practice)
-    uf = font("Inter.ttf", 38, 600)
-    url = text_layer(lambda d: d.text(((W - d.textlength("dailyreadcoffee.com", font=uf)) / 2, H - 120),
-                                      "dailyreadcoffee.com", font=uf, fill=INK))
+    def draw_cta(d):
+        cx = lambda txt, f: (W - d.textlength(txt, font=f)) / 2
+        f1, f2, f3, f4 = font("Inter.ttf", 38, 500), font("Literata.ttf", 78, 640), font("Inter.ttf", 40, 500), font("Inter.ttf", 42, 650)
+        lines = [("A new read every morning", f1, SOFT, 620), ("Follow", f2, INK, 700), ("@dailyreadcoffee", f2, INK, 800),
+                 ("Full reading at the link in bio", f3, INK, 960), ("dailyreadcoffee.com", f4, SEA, 1030)]
+        for txt, f, col, yy in lines: d.text((cx(txt, f), yy), txt, font=f, fill=col)
+    url = text_layer(draw_cta)
     return lab, title, body, practice, url
 
 def render(entry, out):
@@ -113,10 +117,13 @@ def render(entry, out):
         sy = 1780 - 330 * ease(t / 7)
         f.alpha_composite(sun, (W // 2 + 180 - 450, int(sy - 450)))
         f.alpha_composite(hl)
+        out_a = 1 - ease((t - 11.6) / 0.7)          # reading fades out...
         for layer, start, dy in ((lab, 0.6, 0), (title, 1.1, 24), (body, 2.6, 18), (practice, 7.5, 14)):
-            a = ease((t - start) / 1.0)
-            fl = faded(layer, a, dy * (1 - a))
+            a = ease((t - start) / 1.0) * out_a
+            fl = faded(layer, a, dy * (1 - ease((t - start) / 1.0)))
             if fl is not None: f.alpha_composite(fl)
+        fl = faded(url, ease((t - 12.3) / 0.8), 20 * (1 - ease((t - 12.3) / 0.8)))   # ...then the follow card
+        if fl is not None: f.alpha_composite(fl)
         if t > SECS - 0.6:  # soft fade to the last frame's dark for a clean loop
             f = Image.blend(f, Image.new("RGBA", (W, H), (18, 26, 28, 255)), ease((t - (SECS - 0.6)) / 0.6) * 0.5)
         p.stdin.write(f.convert("RGB").tobytes())

@@ -102,9 +102,12 @@ def caption(entry):
     parts = [entry["title"], ""]
     for para in entry["body"]: parts += [para, ""]
     if entry.get("practice"): parts += ["Try this: " + entry["practice"], ""]
-    parts += ["A new reading every morning. Link in bio.",
+    parts += ["💛 Save this for a harder day, and send it to someone who might need it.",
+              "👉 Follow @dailyreadcoffee for a new two-minute read every morning.",
+              "📖 Full reading, past days and tonight's short story: link in bio (dailyreadcoffee.com)",
               "",
-              "#dailyreflection #mentalwellness #selfcare #mindfulness #mentalhealthawareness #gentlereminder #slowliving #morningread"]
+              "#dailyreflection #mentalwellness #selfcare #mindfulness #mentalhealthawareness #gentlereminder "
+              "#selfcompassion #healingjourney #morningmotivation #positivevibes #wellbeing #reelsinstagram"]
     return "\n".join(parts)
 
 def main():
@@ -114,6 +117,8 @@ def main():
     entry = next(r for r in data if r["date"] == want)
     outdir = os.path.join(ROOT, "posts"); os.makedirs(outdir, exist_ok=True)
     png = make(entry, outdir)
+    import shutil
+    shutil.copy(png, os.path.join(outdir, "latest.png"))  # link-preview image for the site
     cap = caption(entry)
     open(os.path.join(outdir, entry["date"] + ".txt"), "w").write(cap)
     json.dump({"date": entry["date"], "title": entry["title"], "image": "posts/" + entry["date"] + ".png",

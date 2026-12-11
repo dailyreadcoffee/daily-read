@@ -24,7 +24,7 @@ W, H, FPS = 1080, 1920, 24
 VOICE_DIR = os.path.join(HERE, ".voice")
 VOICE = os.path.join(VOICE_DIR, "en-us-lessac-medium.onnx")
 VOICE_URL = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-lessac-medium.tar.gz"
-INTRO, GAP, OUTRO = 2.6, 0.55, 4.0
+INTRO, GAP, OUTRO = 2.6, 0.55, 5.0
 
 def ffmpeg():
     ff = shutil.which("ffmpeg")
@@ -165,7 +165,8 @@ def main():
     # visuals
     scene = Scene(int(want.replace("-", "")))
     intro = text_card("A short story  ·  Daily Read", story.get("title", entry["title"]), "")
-    outro = text_card("Today's reading", entry["title"], "Read it at dailyreadcoffee.com")
+    outro = text_card("Today's reading", entry["title"],
+                      "Full reading at the link in bio · dailyreadcoffee.com. Follow @dailyreadcoffee for tomorrow's story.")
     caps = [caption_layer(s[2]) for s in segs]
     ff = ffmpeg()
     out = os.path.join(outdir, want + "-story.mp4")
@@ -208,8 +209,11 @@ def story_caption(entry):
     s = entry["story"]
     return "\n".join([s.get("title", entry["title"]) + " · a short story", "",
                       " ".join(s["lines"]), "",
-                      f"Today's reading: {entry['title']}. A new one every morning, link in bio.", "",
-                      "#shortstory #dailyreflection #mentalwellness #gentlereminder #selfcompassion #storytime"])
+                      f"Today's reading: \"{entry['title']}\". Read it in full at the link in bio (dailyreadcoffee.com).",
+                      "👉 Follow @dailyreadcoffee for a new reading every morning and a short story every evening.",
+                      "💛 Share this with someone who'd like it.", "",
+                      "#shortstory #storytime #dailyreflection #mentalwellness #gentlereminder #selfcompassion "
+                      "#positivevibes #healingjourney #reelsinstagram"])
 
 if __name__ == "__main__":
     main()

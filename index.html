@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily read</title>
 <meta name="claude:search" content="A calm daily mental-health reading page. Each day shows a new short reading of two paragraphs with a small practice to try, under a soft dawn illustration. Visitors can read today's piece and browse earlier days. A bar pinned to the top offers quick coffee-sized donations as a personal gift. Similar to a daily devotional, a tear-off desk calendar or a wellness newsletter.">
+<meta name="description" content="A free two-minute reflection every morning: gentle words for ordinary hard days, plus a short story every evening.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dailyreadcoffee.com/">
+<meta property="og:title" content="Daily Read · a two-minute reflection every morning">
+<meta property="og:description" content="Gentle words for ordinary hard days. A new reading every morning.">
+<meta property="og:image" content="https://dailyreadcoffee.com/posts/latest.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23162230'/%3E%3Ccircle cx='38' cy='38' r='11' fill='%23f4a259'/%3E%3Cpath d='M0 44c14-8 28-6 40-2s18 2 24-2v24H0z' fill='%232d4a4c'/%3E%3C/svg%3E">
 <style>
 /* VOICE: tender, quiet, unhurried. IDEA: a page from a tear-off morning calendar.
    PICTURE: dawn over layered hills, the sun just clearing the ridge.
@@ -73,11 +81,15 @@ h1{font:600 clamp(30px,5.5vw,44px)/1.08 Literata,Georgia,serif;text-wrap:balance
 
 <style>
 .follow{max-width:640px;margin:-16px auto 28px;padding:0 20px;text-align:center}
+.follow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.follow button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--sea);color:#0c1a18;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.follow button svg{width:18px;height:18px}
+.follow button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .follow a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
 .follow a:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
 .follow svg{width:18px;height:18px}
 </style>
-<p class="follow"><a href="https://www.instagram.com/dailyreadcoffee/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Get it on Instagram · @dailyreadcoffee</a></p>
+<p class="follow"><button type="button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v13M7 8l5-5 5 5"/></svg><span>Share today's read</span></button> <a href="https://www.instagram.com/dailyreadcoffee/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Get it on Instagram · @dailyreadcoffee</a></p>
 
 <style>
 .past{max-width:640px;margin:0 auto;padding:0 20px 40px}
@@ -125,6 +137,15 @@ fetch("readings.json").then(r => r.json()).then(d => {
   wrap.hidden = items.length < 2;
   show(items[0]);
 }).catch(() => { card.innerHTML = `<p class="load">Couldn't load the reading. Please refresh.</p>`; });
+document.getElementById("share").addEventListener("click", async () => {
+  const btn = document.getElementById("share"), lbl = btn.querySelector("span");
+  const data = {title: "Daily Read", text: (items[0] ? items[0].title + " · " : "") + "a two-minute reflection for today", url: "https://dailyreadcoffee.com/"};
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+    await navigator.clipboard.writeText(data.url);
+    lbl.textContent = "Link copied ✓"; setTimeout(() => lbl.textContent = "Share today's read", 2000);
+  } catch (e) { /* share sheet closed */ }
+});
 list.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const r = items.find(x => x.date === b.dataset.d); if (r){ show(r); card.scrollIntoView({behavior:"smooth",block:"start"}); } });
 }
 </script>
