@@ -4,7 +4,7 @@
 Usage: python3 tools/make_reel.py [YYYY-MM-DD]   (default: newest reading)
 
 Writes posts/YYYY-MM-DD.mp4 and adds "reel" to posts/latest.json when that
-file is for the same date. Needs ffmpeg on PATH. Includes original calm music from make_music.py.
+file is for the same date. Needs ffmpeg on PATH. Includes original uplifting music from make_music.py.
 """
 import json, math, os, subprocess, sys
 from datetime import date
