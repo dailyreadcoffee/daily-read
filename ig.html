@@ -29,11 +29,18 @@ ol{color:var(--soft);font-size:14px;padding-left:20px}
     <a class="btn" id="save" download>Save image</a>
     <button class="btn alt" id="copy" type="button">Copy caption</button>
   </div>
+  <div id="reelbox" hidden>
+    <h2 style="font:600 18px/1.3 Georgia,serif;margin:22px 0 10px">Today's Reel</h2>
+    <video id="reel" controls playsinline muted loop style="display:block;width:100%;border-radius:14px;border:1px solid var(--line)"></video>
+    <div class="row"><a class="btn" id="savereel" download>Save Reel</a></div>
+    <p class="sub">Post it as a Reel and add a calm song from Instagram's music library (the video has no sound).</p>
+  </div>
   <pre id="cap"></pre>
   <ol>
     <li>Tap <b>Save image</b> (on iPhone: press and hold the picture, then <b>Save to Photos</b>).</li>
     <li>Tap <b>Copy caption</b>.</li>
     <li>In Instagram: <b>+</b> → pick the picture → paste the caption → <b>Share</b>.</li>
+    <li>For the Reel: <b>Save Reel</b> → in Instagram <b>+</b> → <b>Reel</b> → pick the video → add music → paste the same caption → <b>Share</b>.</li>
   </ol>
 </main>
 <script>
@@ -47,6 +54,12 @@ fetch("posts/latest.json", {cache: "no-store"}).then(r => r.json()).then(p => {
   $("save").href = p.image;
   $("save").setAttribute("download", "daily-read-" + p.date + ".png");
   $("cap").textContent = p.caption;
+  if (p.reel) {
+    $("reel").src = p.reel + "?v=" + p.date;
+    $("savereel").href = p.reel;
+    $("savereel").setAttribute("download", "daily-read-" + p.date + ".mp4");
+    $("reelbox").hidden = false;
+  }
 }).catch(() => { $("d").textContent = "Couldn't load today's post. Refresh in a minute."; });
 $("copy").addEventListener("click", () => {
   navigator.clipboard.writeText($("cap").textContent).then(() => {
