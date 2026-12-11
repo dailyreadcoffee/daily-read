@@ -195,6 +195,9 @@ def main():
     p.stdin.close()
     if p.wait() != 0: raise SystemExit("ffmpeg failed")
     shutil.rmtree(tmp)
+    # cover image (title card) for the website's video player
+    subprocess.run([ff, "-y", "-loglevel", "error", "-ss", "1.7", "-i", out, "-frames:v", "1", "-vf", "scale=540:-1",
+                    "-q:v", "4", os.path.join(outdir, want + "-story.jpg")], check=True)
     lj = os.path.join(outdir, "latest.json")
     if os.path.exists(lj):
         meta = json.load(open(lj))

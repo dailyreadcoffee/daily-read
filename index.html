@@ -138,7 +138,7 @@ function show(r){
     ${r.practice ? `<div class="practice"><b>Try this</b><span>${esc(r.practice)}</span></div>` : ""}
     <div class="tip"><span>Did this help? Pass along a coffee. A personal support gift, not a charitable donation.</span><a href="https://buy.stripe.com/5kQcN71MWeH9cAo5L59ws00" rel="noopener">Give $2.99</a></div>
     ${r.story && r.story.lines ? `<section class="story"><p class="k">Tonight's short story</p><h2>${esc(r.story.title || "")}</h2>
-      <video controls playsinline preload="none" src="posts/${esc(r.date)}-story.mp4" onerror="this.remove()"></video>
+      <video controls playsinline preload="none" poster="posts/${esc(r.date)}-story.jpg" src="posts/${esc(r.date)}-story.mp4" onerror="this.remove()"></video>
       <p class="t">${esc(r.story.lines.join(" "))}</p></section>` : ""}`;
   for (const b of list.querySelectorAll("button")) b.setAttribute("aria-current", b.dataset.d === cur);
 }
