@@ -77,14 +77,16 @@ def make(entry, outdir):
         d.text((X, y), line, font=tf, fill=INK); y += 96
     y += 48
     bf = font("Literata.ttf", 38, 400, 24)
-    for line in excerpt(entry["body"][0], d, bf, TW, 11):
+    pf = font("Inter.ttf", 31, 450)
+    plines = wrap(d, entry["practice"], pf, TW - 64)[:3] if entry.get("practice") else []
+    boxh = (76 + 44 * len(plines) + 30) if plines else 0
+    limit = 1080  # keep clear of the hills
+    max_body = max(3, min(11, int((limit - y - boxh) // 56)))
+    for line in excerpt(entry["body"][0], d, bf, TW, max_body):
         d.text((X, y), line, font=bf, fill=INK); y += 56
-    if entry.get("practice"):
+    if plines:
         y += 30
-        pf = font("Inter.ttf", 31, 450)
-        plines = wrap(d, entry["practice"], pf, TW - 64)[:3]
-        boxh = 76 + 44 * len(plines)
-        d.rounded_rectangle([X - 4, y, X + TW + 4, y + boxh], radius=26, fill=(31, 50, 48))
+        d.rounded_rectangle([X - 4, y, X + TW + 4, y + boxh - 30], radius=26, fill=(31, 50, 48))
         d.text((X + 30, y + 24), "Try this", font=font("Inter.ttf", 28, 650), fill=SEA)
         yy = y + 64
         for line in plines:
