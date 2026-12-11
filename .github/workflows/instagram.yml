@@ -1,0 +1,40 @@
+name: Post to Instagram
+
+on:
+  schedule:
+    - cron: "7 15 * * *"   # ~7:07 AM Pacific (PST) – Reel
+    - cron: "7 2 * * *"    # ~6:07 PM Pacific (PST) – short story
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "reel, story or auto"
+        default: "auto"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_STATE_KEY: ${{ secrets.IG_STATE_KEY }}
+        run: python3 tools/post_instagram.py "${{ github.event.inputs.kind || 'auto' }}"
+      - name: Save posting record
+        if: always()
+        run: |
+          git config user.name "dailyreadcoffee"
+          git config user.email "dailyreadcoffee@users.noreply.github.com"
+          git add posts/posted.json tools/ig_state.enc 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Instagram posting record"
+            git pull --rebase origin main && git push origin main
+          fi
