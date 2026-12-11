@@ -69,8 +69,9 @@ class Scene:
     """Night-to-dawn landscape; progress p in 0..1."""
     def __init__(self, seed):
         rng = np.random.default_rng(seed)
-        self.stars = [(int(rng.uniform(0, W)), int(rng.uniform(0, 1250)), rng.uniform(1.2, 3.2), rng.uniform(0, 6.28))
-                      for _ in range(120)]
+        # keep stars out of the title/caption area (y 330-1000) so text stays clean
+        ys = np.concatenate([rng.uniform(0, 330, 60), rng.uniform(1000, 1300, 50)])
+        self.stars = [(int(rng.uniform(0, W)), int(y), rng.uniform(1.2, 3.2), rng.uniform(0, 6.28)) for y in ys]
         self.hills = []
         for k, (base, amp, per, col) in enumerate(((1560, 60, 230, (45, 74, 76)), (1680, 36, 280, (34, 57, 59)),
                                                     (1800, 18, 320, (18, 26, 28)))):
