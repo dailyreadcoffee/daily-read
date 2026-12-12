@@ -1,6 +1,30 @@
 {
  "readings": [
   {
+   "date": "2026-12-12",
+   "title": "Rest you don't have to earn",
+   "body": [
+    "Somewhere along the way, a lot of us picked up the rule that rest is a prize. Finish the list, clear the inbox, fix the thing, and then you're allowed to sit down. The trouble is that the list never finishes, so the prize keeps moving. You end up resting only when you're too tired to do anything else, and calling that a break.",
+    "Rest isn't the reward for a good week. It's part of what makes a good week possible. A slow morning, a walk with no destination, twenty minutes of doing nothing useful: none of it needs a reason. You don't have to justify it to anyone, including the voice in your head that keeps score. Today, let some of your time be unearned and unproductive, on purpose."
+   ],
+   "practice": "Pick one small stretch of today and spend it doing nothing useful, without apologizing for it.",
+   "story": {
+    "title": "Saturday, slowly",
+    "lines": [
+     "On Saturday morning, Leo woke up early out of habit and reached for his phone.",
+     "Three emails. A reminder about the gutters. A list of errands he had written on Thursday.",
+     "He put the phone face down on the nightstand.",
+     "Downstairs, he made coffee and carried it out to the back step, still in his socks.",
+     "The neighbor's cat was asleep on the fence, one paw hanging over the edge.",
+     "Leo waited for the guilty feeling to arrive, the one that said he should be doing something.",
+     "It came, briefly, and then it drifted off like it had somewhere else to be.",
+     "He watched the light move across the yard. He finished the coffee. He made another.",
+     "By ten, the gutters were still full, and the list was still on the counter.",
+     "But he felt, for the first time in weeks, like a person and not a schedule."
+    ]
+   }
+  },
+  {
    "date": "2026-12-10",
    "title": "Enough, for today",
    "body": [
