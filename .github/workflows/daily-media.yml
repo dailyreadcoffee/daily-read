@@ -1,0 +1,63 @@
+name: Daily media
+
+# Makes today's post image, Reel and story video from the pre-written reading
+# in readings.json, then commits them (Netlify redeploys the site on push).
+on:
+  schedule:
+    - cron: "30 17 * * *"   # ~9:30 AM Pacific (PST); GitHub may start it a few minutes late
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-media
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q pillow numpy piper-tts
+      - name: Cache narration voice
+        uses: actions/cache@v4
+        with:
+          path: tools/.voice
+          key: piper-lessac-medium-v1
+      - name: Render today's media
+        run: |
+          TODAY=$(TZ=America/Los_Angeles date +%F)
+          echo "Today (Pacific): $TODAY"
+          if ! python3 -c "import json,sys;sys.exit(0 if any(r['date']=='$TODAY' for r in json.load(open('readings.json'))['readings']) else 1)"; then
+            echo "::error::No reading written for $TODAY - add more entries to readings.json"; exit 1
+          fi
+          [ -f posts/$TODAY.png ]       || python3 tools/make_post.py $TODAY
+          python3 tools/make_post.py $TODAY >/dev/null   # refresh latest.json / latest.png
+          [ -f posts/$TODAY.mp4 ]       || python3 tools/make_reel.py $TODAY
+          python3 - <<PY
+          import json; m=json.load(open('posts/latest.json')); m['reel']='posts/$TODAY.mp4'; json.dump(m,open('posts/latest.json','w'),indent=1)
+          PY
+          [ -f posts/$TODAY-story.mp4 ] || python3 tools/make_story.py $TODAY
+          python3 - <<PY
+          import json,sys; sys.path.insert(0,'tools'); from make_story import story_caption
+          r=[x for x in json.load(open('readings.json'))['readings'] if x['date']=='$TODAY'][0]
+          m=json.load(open('posts/latest.json')); m['story']='posts/$TODAY-story.mp4'; m['story_caption']=story_caption(r)
+          json.dump(m,open('posts/latest.json','w'),indent=1)
+          PY
+          LEFT=$(python3 -c "import json;print(sum(r['date']>'$TODAY' for r in json.load(open('readings.json'))['readings']))")
+          echo "Readings written ahead: $LEFT days"
+          if [ "$LEFT" -lt 5 ]; then echo "::warning::Only $LEFT future readings left - write more soon"; fi
+      - name: Commit
+        run: |
+          git config user.name "dailyreadcoffee"
+          git config user.email "dailyreadcoffee@users.noreply.github.com"
+          git add posts/
+          if ! git diff --cached --quiet; then
+            git commit -m "Media for $(TZ=America/Los_Angeles date +%F)"
+            git pull --rebase origin main && git push origin main
+          fi

@@ -1,6 +1,342 @@
 {
  "readings": [
   {
+   "date": "2026-12-28",
+   "title": "One small next step",
+   "body": [
+    "When we want something to change, we often picture the finish line: the new habit fully formed, the project done, the life sorted. The distance feels huge, so we don't start, or we start too big and burn out by the second week. The gap between where we are and where we want to be can freeze us.",
+    "You don't have to cross it in one go. You only need the next small step, small enough that it feels almost too easy. Put on your shoes. Open the file. Write one sentence. Small steps done often beat big ones done rarely. Start where you are, with what you have, and let tomorrow's step take care of itself."
+   ],
+   "practice": "Choose one thing you want to change and do the smallest possible first step today.",
+   "story": {
+    "title": "Around the block",
+    "lines": [
+     "Theo had wanted to start running for about five years.",
+     "Every January he bought new shoes, and every February they sat in the closet.",
+     "This time, he made a smaller plan. Just put on the shoes.",
+     "On the first day, he put them on, tied them, and took them off again.",
+     "It felt ridiculous. He did it anyway.",
+     "The second day, he walked to the corner and back.",
+     "The third, around the whole block, hands in his pockets.",
+     "By the second week, he jogged the last stretch without deciding to.",
+     "He wasn't a runner yet. But the shoes were by the door now, not in the closet.",
+     "He laced them up again the next morning, without thinking about it at all."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "title": "Let the year go easy",
+   "body": [
+    "Near the end of a year, it's natural to look back, and many of us look back like a harsh referee. Every missed goal, every mistake, every thing we meant to do and didn't. The list can make a whole year feel like a failure, even when it was full of effort and quiet victories.",
+    "Try looking back the way you'd look back on a friend's year. What did they get through? What did they learn? What did they handle that they couldn't have a few years ago? Then, gently, let the rest go. You don't need to carry this year's regrets into the next one. Take the lessons and leave the weight."
+   ],
+   "practice": "Write one thing you're proud of from this year, then one thing you're ready to let go.",
+   "story": {
+    "title": "Old pages",
+    "lines": [
+     "Rosa sat on the floor with her planner from January.",
+     "The first pages were full of big plans in neat handwriting.",
+     "By March, the handwriting got messier. By June, the pages were mostly blank.",
+     "She felt the old familiar sting of falling short.",
+     "Then she flipped to the back, where she'd scribbled things down all year.",
+     "Moved apartments. Learned to make bread. Got through the hard spring.",
+     "Made a new friend at the library. Called Mom every Sunday.",
+     "It wasn't the year she'd planned. It was the year she'd actually lived.",
+     "She tore out the unused pages and kept the scribbled ones.",
+     "The planner was much thinner now, and somehow felt much heavier with meaning."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "title": "The day after",
+   "body": [
+    "After a big build-up, the day after can feel strange. The rush is over, the house is quiet or messy, and you might feel tired, flat, or oddly low. That dip is common. Your body and mind have been running on extra effort for weeks, and now they're catching up.",
+    "Let today be a recovery day if you can. Eat the leftovers. Wear the comfortable clothes. Nap without justifying it. Tidy only what's genuinely bothering you and leave the rest for later. You don't need to start a new routine or plan the new year yet. Rest now, and the energy will come back."
+   ],
+   "practice": "Make today a slow day on purpose, and leave at least one chore for tomorrow.",
+   "story": {
+    "title": "Leftovers",
+    "lines": [
+     "Kai woke up late to a quiet apartment.",
+     "Wrapping paper still crumpled in the corner. Dishes in the sink.",
+     "For a moment he felt the urge to clean everything at once.",
+     "Then he noticed how tired he was, all the way down.",
+     "He made a plate of leftovers and ate it cold, standing at the counter.",
+     "It tasted better than it had the day before.",
+     "He took a blanket to the sofa and put on an old movie.",
+     "He fell asleep twenty minutes in and didn't mind at all.",
+     "When he woke, the light was golden and the dishes were still waiting.",
+     "They could wait a little longer, he decided."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Gifts that aren't things",
+   "body": [
+    "Some of the best things we give each other can't be wrapped. Undivided attention. Patience. A meal made with care. Remembering what someone told you weeks ago and asking how it went. These cost little money but a lot of presence, which is part of why they mean so much.",
+    "Today, whatever else you give or receive, try offering one gift like that. Put the phone in another room for a conversation. Listen to the long story without rushing it. Help with something without being asked. It doesn't have to be a holiday to matter, and it doesn't have to be big to be remembered."
+   ],
+   "practice": "Give someone your full, undistracted attention for one conversation today.",
+   "story": {
+    "title": "The gate",
+    "lines": [
+     "Mrs. Alvarez's garden gate had been sagging for months.",
+     "Lily heard it scrape every time her neighbor went out for the mail.",
+     "On Christmas morning, she took her dad's old toolbox next door.",
+     "It took an hour, two new hinges, and a lot of muttering.",
+     "Mrs. Alvarez watched from the window, then came out with cocoa.",
+     "\"You didn't have to do that,\" she said, swinging the gate gently.",
+     "It opened smooth and silent. She swung it again, and smiled.",
+     "Later, there was a knock at Lily's door.",
+     "A plate of homemade cookies, still warm, and a card in shaky handwriting.",
+     "Best present I got this year, it said."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "title": "Room for mixed feelings",
+   "body": [
+    "Big days often bring big expectations about how we're supposed to feel. Joyful, grateful, festive. But many people feel a mix: happy to see family and drained by them, warm and a little sad, grateful and still missing someone or something. Then we feel guilty for not feeling the right thing.",
+    "There's no right thing. Feelings can sit side by side without canceling each other out. You can enjoy the evening and also step outside for a few quiet minutes. You can laugh at dinner and still feel a pang. Making room for the whole mix, without judging it, often makes the good parts easier to feel."
+   ],
+   "practice": "If today feels mixed, let it be mixed, and take a few quiet minutes for yourself.",
+   "story": {
+    "title": "The back step",
+    "lines": [
+     "The house was loud with cousins, music, and too many conversations.",
+     "Ben loved them all. He also needed air.",
+     "He slipped out the back door with his coat half on.",
+     "The night was cold and very still. Somewhere, a dog barked twice.",
+     "He felt happy and a little sad at the same time, and didn't know why.",
+     "He decided he didn't need to know.",
+     "His aunt came out a minute later and sat beside him without a word.",
+     "She handed him a mug of something warm and sweet.",
+     "They watched their breath drift up toward the stars for a while.",
+     "When they went back in, the noise felt good again."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Three good things",
+   "body": [
+    "Our brains are wired to notice what's wrong. It's useful for survival, but it means a single bad moment can outweigh a dozen good ones, and a decent day can be remembered as a bad one. Without trying, we keep a detailed record of what went wrong and a very thin one of what went right.",
+    "You can balance the record on purpose. At the end of the day, name three good things, however small: a warm drink, a kind word, a moment of sun on your face. It's not about pretending problems away. It's about training your attention to notice the good that was there all along."
+   ],
+   "practice": "Tonight, before sleep, name three good things that happened today.",
+   "story": {
+    "title": "Small notes",
+    "lines": [
+     "Omar started the notebook as a joke after a rough month.",
+     "Three good things, every night. That was the whole rule.",
+     "The first night he struggled. Coffee was hot, he wrote. Bus was on time.",
+     "The third took him ten minutes to find.",
+     "But slowly, it got easier.",
+     "He started noticing things during the day, saving them for later.",
+     "The barber who remembered his name. A dog that leaned on his leg.",
+     "One evening, flipping back, he saw two hundred good things in his own handwriting.",
+     "It had not felt like a good year. But the notebook said otherwise.",
+     "He believed the notebook, a little, and wrote three more."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Not knowing yet",
+   "body": [
+    "Waiting is one of the hardest things a mind does. Waiting for test results, a decision, a reply, a call. Not knowing leaves a gap, and anxiety rushes in to fill it with the worst possible stories. We replay them over and over, as if worrying hard enough could change the answer.",
+    "It can't, and that's actually a relief. The answer will come when it comes. Your job right now is only to get through the waiting kindly. Keep your hands busy with something simple. Talk to someone. Remind yourself that you've waited through hard things before and handled what came next. You'll handle this too, one hour at a time."
+   ],
+   "practice": "When a worry loops today, name it out loud, then give your hands something simple to do.",
+   "story": {
+    "title": "Watering the plants",
+    "lines": [
+     "Ellie was waiting for a call about the job.",
+     "They'd said by the end of the day. It was only eleven.",
+     "She checked her phone, put it down, checked it again.",
+     "Her mind had already lived through rejection four different ways.",
+     "Finally she put the phone in a drawer and filled the watering can.",
+     "She watered every plant in the apartment, slowly, one by one.",
+     "She wiped the dust from each leaf of the big fern.",
+     "She repotted the little cactus that had outgrown its cup.",
+     "By the time the phone rang, her hands smelled of soil.",
+     "Whatever they said next, she noticed, she felt steady enough to hear it."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Holidays as they are",
+   "body": [
+    "The holidays come with a picture attached: the perfect table, the easy laughter, everyone happy and together. Real holidays are messier. There's travel, money, old family patterns, people who aren't there, and plans that don't go to script. When the reality doesn't match the picture, it's easy to feel like you're doing it wrong.",
+    "You're not doing it wrong. Let this year be the size and shape it actually is. Choose the two or three things that genuinely matter to you and let the rest be good enough. A smaller, calmer holiday is still a real holiday. So is one spent with friends, or quietly, or mostly in pajamas."
+   ],
+   "practice": "Pick the one holiday moment that matters most to you this year, and protect it.",
+   "story": {
+    "title": "A small table",
+    "lines": [
+     "This year, Marcus wasn't going home for the holidays.",
+     "The flights were too expensive, and honestly, he was tired.",
+     "For a week he felt like he was failing at Christmas.",
+     "Then his neighbor mentioned she'd be on her own too.",
+     "And the guy from the bike shop. And his old roommate, Felix.",
+     "So Marcus pushed two tables together and borrowed some chairs.",
+     "Everyone brought one dish. Nobody's matched. The gravy was lumpy.",
+     "They played a terrible board game and laughed until midnight.",
+     "It looked nothing like the holidays he grew up with.",
+     "Washing up afterward, he realized it was one of his favorite nights all year."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "title": "Short days, softer goals",
+   "body": [
+    "When the days get short and dark, a lot of people feel slower, flatter, and less motivated, and then feel bad about feeling that way. But nature slows down in winter too. Less light can mean less energy, and that's not a character flaw. It might just be the season asking for a different pace.",
+    "Instead of fighting it, you can adjust to it. Make the goals smaller for a while. Get outside in daylight when you can, even briefly. Turn on warm lights early in the afternoon. Let evenings be quiet and cozy rather than productive. Spring will bring its own energy; winter can be for resting and keeping warm."
+   ],
+   "practice": "Get ten minutes of daylight today, and switch on a warm light before it gets dark.",
+   "story": {
+    "title": "Four o'clock",
+    "lines": [
+     "By four o'clock, the sky outside Ruth's window was already going gray.",
+     "She used to dread this part of December, the early dark.",
+     "This year she had made a small rule for herself.",
+     "At four, she stopped what she was doing and lit the lamp by the sofa.",
+     "Then the little string of lights on the bookshelf.",
+     "She put the kettle on and found her thick socks.",
+     "Outside, the streetlights came on one by one.",
+     "Inside, the room glowed amber, and the tea steamed.",
+     "She didn't have to get anything done tonight. That was the rule too.",
+     "For the first time in years, she almost looked forward to four o'clock."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "title": "Talk to yourself like a friend",
+   "body": [
+    "Listen to the voice in your head for a day and you might be surprised how harsh it is. Spill something, miss a turn, forget a name, and it's quick with an insult you'd never say to anyone else. We tell ourselves it keeps us sharp, but mostly it just makes small moments feel heavy.",
+    "Try a simple swap: when you catch the harsh voice, ask what you'd say to a friend in the same spot. Probably something like \"that happens\" or \"you've had a long day.\" Say that instead, even if it feels awkward at first. Kindness toward yourself is a skill, and like any skill, it gets easier with practice."
+   ],
+   "practice": "The next time you criticize yourself today, rephrase it the way you'd say it to a friend.",
+   "story": {
+    "title": "Burnt toast",
+    "lines": [
+     "Nina burned the toast for the second time that morning.",
+     "Smoke drifted up, and the alarm began to shriek.",
+     "Idiot, she thought, waving a tea towel. You can't even make toast.",
+     "Then her son padded into the kitchen in his pajamas.",
+     "He looked at the black bread and grinned. \"Crispy,\" he said.",
+     "She laughed despite herself, and the alarm finally stopped.",
+     "If he had burned it, she'd have said it was fine. Because it was.",
+     "So she said it to herself, quietly. It's fine. It's just toast.",
+     "She put in two more slices and stood right next to the toaster.",
+     "They came out golden, and they ate them at the window together."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Reach first",
+   "body": [
+    "Loneliness often tells a convincing story: that people are busy, that they'd have called if they wanted to, that reaching out would be an imposition. So everyone waits, and everyone assumes the silence means something it doesn't. A lot of friendships fade not because anyone stopped caring, but because nobody went first.",
+    "You can go first. It doesn't need to be a big gesture or a long catch-up. A photo that reminded you of them, a two-line \"thinking of you,\" a question about something they mentioned once. Small messages keep the door open. Most people are quietly hoping someone will knock."
+   ],
+   "practice": "Send a short message to someone you've been meaning to reach out to.",
+   "story": {
+    "title": "The old photo",
+    "lines": [
+     "Tom found the photo while looking for a phone charger.",
+     "Him and Marcus, nineteen years old, soaked from a rainy camping trip.",
+     "They hadn't spoken in almost three years. No fight. Just drift.",
+     "Tom held the photo for a long time, then took a picture of it.",
+     "Found this today, he typed. Still can't believe we went in October.",
+     "He sent it before he could talk himself out of it.",
+     "The reply came that evening, three laughing faces and a long message.",
+     "Marcus remembered the burnt sausages, the leaking tent, all of it.",
+     "They talked until late. They made a plan for January.",
+     "Tom put the photo on the fridge, where he'd see it every day."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "title": "A kind no",
+   "body": [
+    "Saying no can feel unkind, as if every request you turn down is a small betrayal. So we say yes to things we don't have time or energy for, and then feel stretched, resentful, or tired. The people asking usually don't want that version of us. They just asked, and assumed we'd answer honestly.",
+    "A clear, warm no is a gift to both of you. It protects the time you need, and it means your yes can be trusted. You don't owe a long explanation. \"I can't this time, but thank you for thinking of me\" is enough. Notice how much lighter the rest of the week feels when you stop overfilling it."
+   ],
+   "practice": "Turn down one thing this week that you'd only be doing out of guilt.",
+   "story": {
+    "title": "Thursday evening",
+    "lines": [
+     "The message came in while Priya was folding laundry.",
+     "Dinner Thursday? Bring dessert if you can!",
+     "It was the third plan this week, and she was already tired.",
+     "Her thumb hovered over the keyboard, ready to say of course.",
+     "Instead she sat on the bed with a towel in her lap and thought.",
+     "Then she wrote: I'd love to another week. I need a quiet night.",
+     "She expected to feel guilty. Mostly she felt relief.",
+     "A reply came a minute later: Totally get it. Next week, then!",
+     "On Thursday she made soup, read in the bath, and went to bed early.",
+     "On Friday, she had energy she had forgotten she owned."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Your own pace",
+   "body": [
+    "It's hard not to measure your life against the people around you, especially when their best moments are a scroll away. Someone got the promotion, ran the race, bought the house, seems calmer than you. In comparison, your own progress can look slow or invisible, even when you're quietly doing a lot.",
+    "But you're not on their timeline, and they don't see yours either. Growth that matters is often slow and unremarkable from the outside: a habit that finally sticks, a reaction you catch a second earlier than last year. Look back instead of sideways. Compare yourself with who you were a year ago, and notice what's different."
+   ],
+   "practice": "Write down one way you've changed for the better since this time last year.",
+   "story": {
+    "title": "The slow plant",
+    "lines": [
+     "Sam's sister had given him a cutting in a jam jar back in spring.",
+     "For months it did nothing. Two leaves, then still two leaves.",
+     "Meanwhile the plants in the shop window looked lush and enormous.",
+     "He nearly threw it out more than once.",
+     "This morning, repotting it, he found the jar packed with white roots.",
+     "They curled around and around, filling every bit of space.",
+     "All that time, it had been growing where he couldn't see.",
+     "He set it in a bigger pot by the window and gave it some water.",
+     "A new leaf had started, small and folded, at the very top.",
+     "He left it there and decided to stop counting leaves."
+    ]
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "title": "You're allowed to ask",
+   "body": [
+    "Somewhere we learned that needing help is a kind of failure, so we wait until we're completely underwater before we say anything. By then the ask feels huge and embarrassing, and it's easier to keep struggling quietly. But most people like being asked. It tells them you trust them, and it gives them a way to be useful.",
+    "Asking early is not weakness; it's maintenance. A two-line message now can save you a week of carrying something alone. You don't need a perfect reason or a crisis. \"Could you give me a hand with this?\" is a complete sentence. The worst usual outcome is a no, and a no from a kind person costs you almost nothing."
+   ],
+   "practice": "Send one small, specific ask today, even if you could probably manage without it.",
+   "story": {
+    "title": "The extra pair of hands",
+    "lines": [
+     "Dana had been staring at the same spreadsheet for an hour.",
+     "The numbers wouldn't line up, and the meeting was at three.",
+     "Across the room, Jo was eating an apple and humming.",
+     "Dana typed a message, deleted it, then typed it again.",
+     "Do you have ten minutes? I'm stuck and I'm a bit embarrassed about it.",
+     "Jo walked over before Dana had even put the phone down.",
+     "She pulled up a chair, squinted at the screen, and laughed softly.",
+     "\"Oh, I did exactly this last month,\" she said, and pointed at one cell.",
+     "It took four minutes. Dana bought them both coffee afterward.",
+     "On the walk back, she wondered why she had waited an hour to ask."
+    ]
+   }
+  },
+  {
    "date": "2026-12-12",
    "title": "Rest you don't have to earn",
    "body": [
